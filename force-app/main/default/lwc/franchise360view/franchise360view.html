@@ -1,0 +1,64 @@
+
+<template>
+    <lightning-card title="Franchise360 Manager Dashboard"
+                    icon-name="standard:dashboard">
+
+        <div class="dashboard-container">
+
+            <template if:true={isLoading}>
+                <lightning-spinner
+                    alternative-text="Loading dashboard..."
+                    size="medium">
+                </lightning-spinner>
+            </template>
+
+            <template if:true={error}>
+                <div class="slds-text-color_error slds-p-around_medium">
+                    Unable to load dashboard data.
+                </div>
+            </template>
+
+            <template if:true={hasData}>
+                <div class="summary-grid">
+
+                    <div class="summary-card">
+                        <h3>Total Customers</h3>
+                        <p class="metric">
+                            {kpis.totalCustomers}
+                        </p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Total Purchases</h3>
+                        <p class="metric">
+                            {kpis.totalPurchases}
+                        </p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Total Revenue</h3>
+                        <p class="metric">
+                            ₹{kpis.totalRevenue}
+                        </p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Active Customers</h3>
+                        <p class="metric">
+                            {kpis.activeCustomers}
+                        </p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>Average Spending</h3>
+                        <p class="metric">
+                            ₹{kpis.averageSpending}
+                        </p>
+                    </div>
+
+                </div>
+            </template>
+
+        </div>
+    </lightning-card>
+</template>
